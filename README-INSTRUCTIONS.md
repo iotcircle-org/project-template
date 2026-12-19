@@ -57,3 +57,6 @@ https://USERNAME.github.io/REPOSITORY/
 Use your existing `smart-environment-monitor` repository after the template is updated, or create a fresh repository from the updated template.
 
 This version intentionally uses a minimal project page. Once automatic deployment is verified, replace the visual/content structure with the final student template without changing the workflow.
+
+## V3 licensing, citation and demonstration
+Before submitting, fill in project.json and CITATION.cff; include the actual licenses and copyright notices described in LICENSES.md. Provide a publicly viewable video of at least 120 seconds. Optional resume: remove unnecessary personal contact data and only share if you choose. Do not claim a DOI or ORCID that you do not have.

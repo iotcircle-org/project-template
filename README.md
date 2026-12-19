@@ -66,3 +66,7 @@ This project follows the **IoT Circle** documentation model:
 **Build → Document → Share → Be Visible.**
 
 Replace all placeholder content before publishing.
+
+## V3 submission readiness
+
+Complete [CITATION.cff](CITATION.cff), [LICENSES.md](LICENSES.md), all project documentation sections and project.json. A public demonstration video of at least two minutes is required. Add its URL and duration; optionally include a public, redacted resume. See the [submission form](https://iotcircle.org/join.html) and community policies.
