@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this project, please cite the original contributors."
+title: "Your Project Title"
+type: software
+authors:
+  - family-names: "Your family name"
+    given-names: "Your given name"
+# Add every author in the agreed order. Optional: orcid: "https://orcid.org/..."
+# repository-code: "https://github.com/USERNAME/REPOSITORY"
+# url: "https://USERNAME.github.io/REPOSITORY/"
+# date-released: YYYY-MM-DD
+# doi: "10.xxxx/xxxxx"
+license: MIT

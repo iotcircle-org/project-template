@@ -22,5 +22,19 @@
   "video": "",
   "thesis": "",
   "contact": "",
-  "status": "in-progress"
+  "status": "in-progress",
+  "authors": [],
+  "degree": "Master",
+  "project_type": "Master thesis",
+  "domain": "",
+  "project_url": "",
+  "video_seconds": 120,
+  "resume": "",
+  "doi": "",
+  "orcid": "",
+  "dataset": "",
+  "software_license": "MIT",
+  "documentation_license": "CC-BY-4.0",
+  "hardware_license": "Not applicable",
+  "license_url": ""
 }
