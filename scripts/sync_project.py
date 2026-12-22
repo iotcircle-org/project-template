@@ -48,6 +48,21 @@ def load_project(root):
         d[key] = safe_link(d.get(key, ''), local=key in ('hero_image','resume'))
         if d[key] and not d[key].startswith('https://') and not (root / d[key]).is_file():
             raise ValueError(f'{key}: local file does not exist: {d[key]}')
+    team = d.setdefault('teammates', [])
+    if not isinstance(team, list) or len(team)>9:
+        raise ValueError('Provide up to nine teammates')
+    if team:
+        def check(value, limit):
+            if not isinstance(value, str) or not value.strip() or len(value)>limit or '@' in value:
+                raise ValueError('Use public names and contributions without email addresses')
+            return value.strip()
+        d['lead_contribution'] = check(d.get('lead_contribution'), 240)
+        check(d['student'], 100)
+        for person in team:
+            if not isinstance(person,dict) or set(person)!={'name','contribution'}:
+                raise ValueError('Each teammate needs only name and contribution')
+            check(person['name'],100)
+            check(person['contribution'],240)
     return d
 
 def esc(v): return html.escape(str(v), quote=True)
@@ -95,6 +110,13 @@ def generated(root):
         'student':cell('Name',d['student']), 'university':cell('University',d['university']),
         'programme':cell('Programme',d['programme']), 'country':cell('Country',d['country']),
         'topics':tags(d['topics']), 'resume':href(d['resume'],'View Resume ↗') or '<p>Resume / CV not provided (optional).</p>'})
+    if d['teammates']:
+        members = [(d['student'], d['lead_contribution'])] + [(t['name'], t['contribution']) for t in d['teammates']]
+        credits = ''.join(cell(name,work) for name,work in members)
+        for page in ('index.html','about.html'):
+            mapping[page]['student'] = cell('Project lead',d['student']) + credits
+        mapping['README.md']['readme-overview'] += '\n## Team contributions\n\n' + ''.join(
+            f'- **{md(name)}** — {md(work)}\n' for name,work in members)
     mapping['hardware.html']['hardware']=tags(d['hardware'])
     mapping['software.html']['software']=tags(d['software'])
     mapping['final-project.html']['demo']=' '.join(filter(None,[href(d['video'],'Watch demo video ↗'),href(d['demo'],'Open live demo ↗')])) or '<div class="video-placeholder">Add your demo/video link in project.json</div>'
