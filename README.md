@@ -72,3 +72,23 @@ This project follows the **IoT Circle** documentation model:
 **Build → Document → Share → Be Visible.**
 
 Replace all placeholder content before publishing.
+
+## Submitting as a team
+
+Use one repository, one website and one submission. For solo work leave `teammates` empty.
+For a group, set `student` to the lead and edit these fields in project.json with everyone's permission.
+
+```json
+{
+  "lead_contribution": "Built the sensor board and calibrated the probes",
+  "teammates": [
+    {"name": "Alex Chen", "contribution": "Implemented MQTT and tested reconnection"}
+  ]
+}
+```
+
+Run `python scripts/sync_project.py` and commit the generated files. Check Home, About and the README.
+Never commit account emails. Each person should complete their IoT Circle profile first.
+The lead selects Group on [Submit](https://iotcircle.org/join.html#submit) and enters up to nine teammates' account emails privately.
+Each teammate opens [Account](https://iotcircle.org/account.html) and reviews their public credit before admin review.
+A decline closes the submission so the lead can correct it and resubmit. Website credit does not grant GitHub access.
