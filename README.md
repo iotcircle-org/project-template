@@ -1,8 +1,7 @@
-# Project Title
+<!-- iotcircle:readme-overview:start -->
+# Your Project Title
 
-> One sentence explaining what you built and why it matters.
-
-![Project hero image](images/project-hero.jpg)
+> A short description of the project\.
 
 ## Project at a Glance
 
@@ -11,10 +10,14 @@
 | Student | Your Name |
 | University | Your University |
 | Programme | Master's Programme |
+| Country | Country |
 | Year | 2026 |
 | Supervisor | Supervisor Name |
-| Topics | IoT, Embedded Systems, Edge AI |
-| Status | In progress / Completed |
+| Topics | IoT, Embedded Systems |
+| Hardware | Device or platform |
+| Software | Language or framework |
+| Status | in\-progress |
+<!-- iotcircle:readme-overview:end -->
 
 ## What did I build?
 Describe the system in 3–5 sentences: what it does, who it is for, and the main technical idea.
@@ -32,11 +35,14 @@ Add a system architecture figure and explain the data flow.
 - Result or measurable achievement 2
 - Result or measurable achievement 3
 
+<!-- iotcircle:readme-links:start -->
 ## See it in action
-- **Demo:** Add link
-- **Video:** Add link
-- **Live system:** Add link
-- **Thesis / report:** Add link
+- **Repository:** Not provided
+- **Demo:** Not provided
+- **Video:** Not provided
+- **Thesis / report:** Not provided
+- **Resume / CV:** Not provided
+<!-- iotcircle:readme-links:end -->
 
 ## Documentation
 1. [Problem](docs/01-problem.md)

@@ -23,3 +23,6 @@ blockquote{padding:15px 18px;border-left:3px solid var(--accent);background:var(
 footer{border-top:1px solid var(--border);background:var(--hero);padding:1.5rem 2rem;display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;font-family:var(--mono);font-size:10px;color:var(--muted)}
 @media(max-width:900px){.nav-links{display:none}.hero-home,.profile-grid{grid-template-columns:1fr}.three-card,.result-grid{grid-template-columns:1fr}.meta-grid{grid-template-columns:1fr 1fr}.site-main{padding:2.5rem 1.25rem 4rem}.topnav{padding:0 1rem}}
 @media(max-width:600px){.meta-grid,.meta-grid.compact{grid-template-columns:1fr}.meta-grid div{border-right:0;border-bottom:1px solid var(--border)}.meta-grid div:last-child{border-bottom:0}.repo-button{display:none}}
+
+/* Metadata-driven hero image */
+.project-hero-img{display:block;width:100%;height:auto;max-height:420px;object-fit:contain;border-radius:12px}
