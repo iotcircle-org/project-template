@@ -23,3 +23,9 @@
 7. Submit the public repository, documentation site, public demo video (at least 2 minutes), and applicable licenses at [IoT Circle](https://iotcircle.org/join.html). Publication requires review. If your course uses this template for assessment, follow your instructor's separate grading and submission instructions.
 
 This script is for new repositories made from the updated template. Existing student repositories do not update automatically; don't overwrite your existing documentation to migrate.
+
+## Project files and credit
+
+You can start by downloading project.json from the [submission form](https://iotcircle.org/join.html#submit). The student's introduction goes in `bio`, an optional interactive site in `demo`, and the recorded demonstration in `video`. Keep teammate email addresses off GitHub.
+
+The sync script generates CITATION.cff using the lead and all teammates. Review names and order, then commit the file. Remove its first comment line to manage it manually. Add your own license notices for work you have permission to publish. The template license alone does not describe the rights to your project materials.

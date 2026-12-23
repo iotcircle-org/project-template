@@ -26,6 +26,12 @@ class TemplateSync(unittest.TestCase):
             self.assertIn('Python',(root/'software.html').read_text())
             self.assertIn('custom technical notes',p.read_text())
             self.assertTrue(all(f.read_text()==content for f,content in generated(root).items()))
+            d.update(teammates=[{'name':'Alex','contribution':'Firmware'}],lead_contribution='Design')
+            (root/'project.json').write_text(json.dumps(d))
+            result=generated(root)
+            self.assertIn('Alex',result[root/'CITATION.cff'])
+            (root/'CITATION.cff').write_text('custom metadata')
+            self.assertNotIn(root/'CITATION.cff',generated(root))
             d['video']='javascript:alert(1)'
             (root/'project.json').write_text(json.dumps(d))
             with self.assertRaises(ValueError): generated(root)

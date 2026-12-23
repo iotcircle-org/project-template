@@ -1,0 +1,6 @@
+# Generated from project.json. Remove this line to manage the citation manually.
+cff-version: 1.2.0
+message: "Please cite this project when using its materials."
+title: "Your Project Title"
+authors:
+  - name: "Your Name"

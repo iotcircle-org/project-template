@@ -95,7 +95,7 @@ def generated(root):
         v = d[key]
         overview += f'| {label} | {md(", ".join(v) if isinstance(v,list) else v)} |\n'
     links = '\n## See it in action\n'
-    for label,key in [('Repository','repository'),('Demo','demo'),('Video','video'),('Thesis / report','thesis'),('Resume / CV','resume')]:
+    for label,key in [('Repository','repository'),('Live application','demo'),('Recorded demonstration','video'),('Thesis / report','thesis'),('Resume / CV','resume')]:
         links += f'- **{label}:** '+(f'[{label}](<{d[key]}>)' if d[key] else 'Not provided')+'\n'
     mapping = {'README.md': {'readme-overview':overview,'readme-links':links}}
     nav = href(d['repository'],'GitHub ↗','repo-button') or '<span class="repo-button">Repository not configured</span>'
@@ -106,7 +106,7 @@ def generated(root):
         'programme':cell('Programme',d['programme']), 'year':cell('Year',d['year']),
         'repository-home':href(d['repository'],'Repository ↗','btn secondary'),
         'hero':f'<img class="project-hero-img" src="{esc(d["hero_image"])}" alt="Project hero image">' if d['hero_image'] else '<div class="placeholder large">Project hero image</div>'})
-    mapping['about.html'].update({'bio':f'<p>{esc(d["bio"] or "Add your short introduction in project.json.")}</p>',
+    mapping['about.html'].update({'bio':f'<p>{esc(d["bio"] or "Introduce yourself in the bio field of project.json.")}</p>',
         'student':cell('Name',d['student']), 'university':cell('University',d['university']),
         'programme':cell('Programme',d['programme']), 'country':cell('Country',d['country']),
         'topics':tags(d['topics']), 'resume':href(d['resume'],'View Resume ↗') or '<p>Resume / CV not provided (optional).</p>'})
@@ -119,13 +119,25 @@ def generated(root):
             f'- **{md(name)}** — {md(work)}\n' for name,work in members)
     mapping['hardware.html']['hardware']=tags(d['hardware'])
     mapping['software.html']['software']=tags(d['software'])
-    mapping['final-project.html']['demo']=' '.join(filter(None,[href(d['video'],'Watch demo video ↗'),href(d['demo'],'Open live demo ↗')])) or '<div class="video-placeholder">Add your demo/video link in project.json</div>'
+    mapping['final-project.html']['demo']=' '.join(filter(None,[href(d['video'],'Watch demo video ↗'),href(d['demo'],'Open live demo ↗')])) or '<div class="video-placeholder">Add a recorded video (video) or interactive application (demo) in project.json</div>'
     result={}
     for filename,regions in mapping.items():
         p=root/filename
         text=p.read_text(encoding='utf-8')
         for key,content in regions.items(): text=block(text,key,content)
         result[p]=text
+    # Preserve manually curated citation metadata.
+    citation=root/'CITATION.cff'
+    marker='# Generated from project.json. Remove this line to manage the citation manually.'
+    if not citation.exists() or citation.read_text(encoding='utf-8').startswith(marker):
+        names=[d['student']]+[m['name'] for m in d['teammates']]
+        quote_text=lambda v: json.dumps(v,ensure_ascii=False)
+        lines=[marker,'cff-version: 1.2.0','message: "Please cite this project when using its materials."',
+               'title: '+quote_text(d['title']),'authors:']
+        lines.extend('  - name: '+quote_text(n) for n in names)
+        if d['repository']:
+            lines.append('repository-code: '+quote_text(d['repository']))
+        result[citation]='\n'.join(lines)+'\n'
     return result
 
 def main():
@@ -134,7 +146,7 @@ def main():
     args=parser.parse_args()
     try:
         result=generated(ROOT)
-        changed=[p for p,t in result.items() if p.read_text(encoding='utf-8')!=t]
+        changed=[p for p,t in result.items() if not p.exists() or p.read_text(encoding='utf-8')!=t]
         if args.check:
             if changed: parser.exit(1,'Out of sync: '+', '.join(p.name for p in changed)+'\nRun python scripts/sync_project.py and commit the updated files.\n')
         else:

@@ -38,8 +38,8 @@ Add a system architecture figure and explain the data flow.
 <!-- iotcircle:readme-links:start -->
 ## See it in action
 - **Repository:** Not provided
-- **Demo:** Not provided
-- **Video:** Not provided
+- **Live application:** Not provided
+- **Recorded demonstration:** Not provided
 - **Thesis / report:** Not provided
 - **Resume / CV:** Not provided
 <!-- iotcircle:readme-links:end -->
@@ -92,3 +92,15 @@ Never commit account emails. Each person should complete their IoT Circle profil
 The lead selects Group on [Submit](https://iotcircle.org/join.html#submit) and enters up to nine teammates' account emails privately.
 Each teammate opens [Account](https://iotcircle.org/account.html) and reviews their public credit before admin review.
 A decline closes the submission so the lead can correct it and resubmit. Website credit does not grant GitHub access.
+
+## From the form to your website
+
+On [Submit](https://iotcircle.org/join.html#submit), download project.json and save it at the root of your own repository. You can also import that file to fill the form. Review the public fields before committing. Enter private account emails and confirmations only on the form.
+
+- `bio` is a short introduction to the student or team lead for the About page.
+- `summary` describes the project.
+- `demo` is an optional live application or interactive dashboard.
+- `video` is a public recording that demonstrates the working project for at least 120 seconds. Set `video_seconds` to its length.
+- `project_url` points to your published documentation website.
+
+After editing, run `python scripts/sync_project.py`, check the generated pages, commit the changes and publish through GitHub Pages.
