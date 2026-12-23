@@ -26,5 +26,17 @@
   "status": "in-progress",
   "bio": "",
   "resume": "",
-  "hero_image": ""
+  "hero_image": "",
+  "project_url": "",
+  "video_seconds": "",
+  "degree": "",
+  "domain": "",
+  "project_type": "",
+  "dataset": "",
+  "doi": "",
+  "orcid": "",
+  "software_license": "",
+  "documentation_license": "",
+  "hardware_license": "",
+  "license_url": ""
 }
